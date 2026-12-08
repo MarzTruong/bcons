@@ -9,6 +9,10 @@ import defaultSpec from "../../../du-an/bcons-central-park/video/01-dong-nai-ha-
 import defaultTimestamps from "../../../du-an/bcons-central-park/video/01-dong-nai-ha-tang/timestamps.json";
 
 import project from "../../../du-an/bcons-central-park/project.json";
+import newsky from "../../../du-an/bcons-newsky/project.json";
+import { QuyDatVideo, QUY_DAT_FPS, QUY_DAT_SECONDS, type QuyDatProps } from "./quyDat/QuyDatVideo";
+
+const quyDatProps: QuyDatProps = { lienHe: { ten: newsky.lienHe.ten, dong2: "Gọi / Zalo để nhận hồ sơ thửa đất" } };
 
 const defaultProps: BconsVideoProps = {
   spec: { ...parseSpec(defaultSpec), duAn: { ten: project.ten, diaChi: project.diaChiVideo ?? project.diaChi } },
@@ -46,6 +50,24 @@ export const RemotionRoot: React.FC = () => {
         defaultProps={{ bia: defaultBia, tenDuAn: project.ten }}
         durationInFrames={1}
         fps={FPS}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="QuyDatHiepBinh"
+        component={QuyDatVideo}
+        defaultProps={quyDatProps}
+        durationInFrames={QUY_DAT_FPS * QUY_DAT_SECONDS}
+        fps={QUY_DAT_FPS}
+        width={1920}
+        height={1080}
+      />
+      <Composition
+        id="QuyDatHiepBinhDoc"
+        component={QuyDatVideo}
+        defaultProps={quyDatProps}
+        durationInFrames={QUY_DAT_FPS * QUY_DAT_SECONDS}
+        fps={QUY_DAT_FPS}
         width={1080}
         height={1920}
       />
